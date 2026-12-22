@@ -5,8 +5,9 @@ sys.path.insert(0,str(pathlib.Path(__file__).resolve().parent.parent/"src/valida
 sys.path.insert(0,str(pathlib.Path(__file__).resolve().parent.parent/"src/hands-mcp"))
 sys.path.insert(0,str(pathlib.Path(__file__).resolve().parent.parent/"src/memory"))
 sys.path.insert(0,str(pathlib.Path(__file__).resolve().parent.parent/"src/pairing"))
+sys.path.insert(0,str(pathlib.Path(__file__).resolve().parent.parent/"src/security"))
 from loopguard import LoopGuard,LoopStop
-import protocol, validators, server, uia_driver, temporal_store, redaction, pairing
+import protocol, validators, server, uia_driver, temporal_store, redaction, pairing, seams
 class T(unittest.TestCase):
     def test_loop(self):
         g=LoopGuard(); g.record("click","1","ok")
@@ -55,3 +56,35 @@ class T4(unittest.TestCase):
         self.assertFalse(p.redeem(code)["ok"])
         self.assertTrue(p.redeem(code,owner_approved=True)["ok"])
         self.assertTrue(p.revoke()["ok"])
+
+class T5(unittest.TestCase):
+    def test_shared_redaction_covers_uia_tree(self):
+        fake="x"*16
+        tree={"title":"Inbox user@example.com",
+              "address":"https://example.com/?token="+fake,
+              "children":[{"name":"Bearer "+fake},{"name":"call 555-123-4567"}]}
+        out=seams.redact_uia_tree(tree)
+        blob=str(out)
+        self.assertNotIn(fake,blob); self.assertNotIn("555-123-4567",blob)
+        self.assertIn("[REDACTED:url-token]",out["address"])
+        self.assertIn("[REDACTED:bearer]",out["children"][0]["name"])
+    def test_approval_binding_fails_closed_on_drift(self):
+        state={"window":"editor","focus":"save"}
+        binding=seams.bind_approval("msg-1","click",{"x":1,"y":2},state)
+        self.assertTrue(seams.verify_approval(binding,"click",{"x":1,"y":2},state))
+        self.assertFalse(seams.verify_approval(binding,"click",{"x":9,"y":2},state))
+        self.assertFalse(seams.verify_approval(
+            binding,"click",{"x":1,"y":2},{"window":"editor","focus":"delete"}))
+        self.assertFalse(seams.verify_approval(binding,"type",{"x":1,"y":2},state))
+    def test_rag_abstain_escalates_no_fallback(self):
+        out=seams.route_rag_result({"abstain":True,"reason":"no current source"})
+        self.assertEqual(out["route"],"security_ask_first")
+        self.assertIsNone(out["fallback"])
+        ok=seams.route_rag_result({"abstain":False,"sources":["doc-1"]})
+        self.assertEqual(ok["route"],"answer_with_provenance")
+        self.assertEqual(ok["sources"],["doc-1"])
+    def test_loop_key_state_aware(self):
+        a=seams.loop_key("click","save",{"step":1})
+        self.assertEqual(a,seams.loop_key("click","save",{"step":1}))
+        self.assertNotEqual(a,seams.loop_key("click","save",{"step":2}))
+        self.assertNotEqual(a,seams.loop_key("click","cancel",{"step":1}))

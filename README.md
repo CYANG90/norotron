@@ -27,7 +27,8 @@ flowchart TD
     Core --> Proto[Protocol: IDs, integrity]
     Core --> Valid[Validators: evidence]
     Core --> Hands[Hands UIA: observe, act, verify]
-    Hands --> Redact[OCR redaction: before storage/share]
+    Hands --> Redact[Shared OCR + UIA redaction: before Vault/PWA]
+    RAG -->|abstain| Security
     Hands --> Desktop[Desktop: screenshot, UIA, input]
     Owner --> Pair[Pairing: short-lived code, owner approval]
     Pair --> PWA[Mobile PWA: status, approvals]
@@ -47,6 +48,8 @@ flowchart TD
 8. `mobile-pwa/` — installable phone companion, status/approvals/chat mock.
 9. `desktop-companion/` — desktop status/health companion.
 10. `examples/` — synthetic memory + drills.
+11. `src/security/` — seam guards: shared OCR/UIA redaction, approval
+    binding (TOCTOU), RAG abstain escalation, state-aware LoopGuard keys.
 
 ## Quick start
 ```bash
@@ -78,3 +81,4 @@ Apache-2.0. See `LICENSE`.
 - [Neural Vault detailed design](docs/neural-vault-detailed.md)
 - [Security architecture](docs/security-architecture.md)
 - [Network security](docs/network-security.md)
+- [Architectural seams](docs/architectural-seams.md)

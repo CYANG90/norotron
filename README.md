@@ -76,3 +76,4 @@ Apache-2.0. See `LICENSE`.
 - [RAG architecture](docs/rag-architecture.md)
 - [Neural Vault detailed design](docs/neural-vault-detailed.md)
 - [Security architecture](docs/security-architecture.md)
+- [Network security](docs/network-security.md)

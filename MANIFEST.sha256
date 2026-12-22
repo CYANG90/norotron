@@ -15,8 +15,10 @@ e89e98eeedf1372b3c304d4ae92c17fff5dd2a3259966cb8c3dd61c5d03ce02e  ./docs/desktop
 e73914908e2f71f23bcf222f601c6001a006f6173026b3f987cf35bd27f5157a  ./docs/install-windows.md
 8e25b6515ce53cec91b8504fb230c5b1c7dac81e4e7be031fe5303a393431967  ./docs/neural-vault-design.md
 76d2ef22c03c4ef9abb04d8205a6e67667895799d751e99c0f738a58b03eb328  ./docs/neural-vault-detailed.md
+5f9b34f6a30c0dd9265b4c63a67f40df10bb3ca15a5a5e1e3651c8017906e943  ./docs/ocr-redaction.md
+7de377739a7a0a67ea48d1f29f485f520e61f71b43f7e11cf9b54da0bac8c518  ./docs/pwa-pairing.md
 bd45681daa71730ef132a67ecf35b8f388b8211e5d255df8b9986114d0d9cf31  ./docs/rag-architecture.md
-b3dc525c86f3bd9c5b5cbfe17e82b1c843be37f5eec5e5ac803bc10efb38bb81  ./docs/roadmap.md
+53fd3d4a1f8b78b8af300f458476eba5254c27f8b14f17b1a5bf311945992bf8  ./docs/roadmap.md
 4be7bab42039171c61cdd1cae7c928cacc8b04590abcd918f1b55ff019288570  ./docs/safety-hardcodes.md
 7ba970d9cef2786fa1623fff17ece52ce20cc0698c98a22b3677da1edc41ab2e  ./docs/security-architecture.md
 245640584f603508a30b2a617493fbb798313fced7225fd4047a45dc97066d96  ./docs/training-method.md
@@ -37,11 +39,14 @@ d07fa31d7005719315a82182ff027a6b7cef60f3eac3087dc8a19bcebeb8eb12  ./scripts/inst
 5ce1b697a82dbfdaa66b0cbddf632c385660deb55a1d5fe0fa0d1d3121dc82dd  ./scripts/verify.py
 0c52f71b1f42384116ee02818a47192530a2331f9c98fa13b6b20286489e400a  ./src/agent-protocol/protocol.py
 82af390996b398b096c30b932a120061d9dfc66544fe815d3e13662868f5db19  ./src/hands-mcp/README.md
+ca5e934c21416c3cdf31c8dd153aad4bd461dff6127d1f07d0da3fa9ebd1a7a0  ./src/hands-mcp/redaction.py
 cea366108b37b1aee963ad9d9d74b43031b2cc7dfc48c49b957006e0982f9fc4  ./src/hands-mcp/requirements-windows.txt
 a253c95eaa0cb44d253487b8c8178ee263da04d23e212e2470dbc3d1993806b6  ./src/hands-mcp/server.py
 def5cb5aba683f03803e76fe11f76fcd31938d2fc4eab1676eefec88d54caaa1  ./src/hands-mcp/uia_driver.py
 59a8aa8b2ba07f706d424a537038cac7fd03d58cd20418a9d46cf039d6e8bff3  ./src/loopguard/loopguard.py
 e691e0f001c3b394f879d84e5e74b092242711db3e5eedad26c2eff93532f909  ./src/memory/README.md
 6e53d8b0eaca3326fdeefde5348ac6af56d3907abbf94dae6521d6dfc235b90c  ./src/memory/temporal_store.py
+731d066acc0c87af5abfc48fdc59cf02c3f6050680517512def2adba33991bed  ./src/pairing/README.md
+58d873dec3916fb317036819af6814c3f0dbda89aa14e8512337407e3e9e1c18  ./src/pairing/pairing.py
 3703b52324db2256fbb24b6868d737b787276d70dc510a1e60c8eb029ffb3be5  ./src/validators/validators.py
-ac518259e48a285fbe35f79ca6b3c17943ec8297c02da49fcfe458df64770ffd  ./tests/test_core.py
+1eeca6848e9c178488a15c0ccfce8ca4171f7457f464190bf45bf912c64b6324  ./tests/test_core.py

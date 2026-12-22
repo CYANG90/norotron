@@ -32,7 +32,8 @@ flowchart TD
     Owner --> Pair[Pairing: short-lived code, owner approval]
     Pair --> PWA[Mobile PWA: status, approvals]
     PWA --> Core
-    Core --> Security[Security gates: ask-first, quarantine, loopback]
+    Core --> Security[Security: ask-first, quarantine]
+    Security --> Network[Network: loopback, firewall, private VPN]
 ```
 
 ## Layers

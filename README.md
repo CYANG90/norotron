@@ -55,8 +55,7 @@ memory. Fresh generic code, templates with placeholders, synthetic examples.
 Local servers bind `127.0.0.1` only. Ask-first by default.
 
 ## Status / honesty
-Reference architecture, not a turnkey clone of any private system. Hands
-driver is safe-by-default: observe/verify work locally, act tools require
+Reference architecture, not a turnkey clone of any private system. Hands UIA driver (v0.2, Windows) is safe-by-default: observe/verify work locally, act tools require
 approval or a named scope, destructive tools are blocked. PWA is a mock.
 Measure your own agent; do not quote anyone else's scores.
 

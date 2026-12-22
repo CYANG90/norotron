@@ -3,8 +3,9 @@ sys.path.insert(0,str(pathlib.Path(__file__).resolve().parent.parent/"src/loopgu
 sys.path.insert(0,str(pathlib.Path(__file__).resolve().parent.parent/"src/agent-protocol"))
 sys.path.insert(0,str(pathlib.Path(__file__).resolve().parent.parent/"src/validators"))
 sys.path.insert(0,str(pathlib.Path(__file__).resolve().parent.parent/"src/hands-mcp"))
+sys.path.insert(0,str(pathlib.Path(__file__).resolve().parent.parent/"src/memory"))
 from loopguard import LoopGuard,LoopStop
-import protocol, validators, server, uia_driver
+import protocol, validators, server, uia_driver, temporal_store
 class T(unittest.TestCase):
     def test_loop(self):
         g=LoopGuard(); g.record("click","1","ok")
@@ -35,3 +36,11 @@ class T2(unittest.TestCase):
         d=Fake(); before=server.observe(d)["sha256"]
         self.assertTrue(server.call("click",{"x":1,"y":2},approved=True,driver=d)["ok"])
         self.assertTrue(server.call("verify",{"before_hash":before},driver=d)["changed"])
+
+class T3(unittest.TestCase):
+    def test_temporal_store(self):
+        s=temporal_store.TemporalStore(); a=s.add("favorite color blue")
+        b=s.supersede(a["id"],"favorite color orange")
+        self.assertEqual([r["text"] for r in s.current()],["favorite color orange"])
+        self.assertEqual(len(s.search_current("blue")),0)
+        s.dispute(b["id"]); self.assertEqual(len(s.current()),0)

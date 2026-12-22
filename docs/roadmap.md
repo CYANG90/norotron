@@ -11,7 +11,7 @@
 - [x] Real Windows UIA driver behind Hands interface (v0.2)
 - [ ] Screenshot/OCR observe pipeline with redaction
 - [ ] Pairing API for mobile PWA, short-lived codes
-- [ ] Temporal memory reference store, synthetic tests
+- [x] Temporal memory reference store (v0.3), synthetic tests
 - [ ] Training drill runner with spaced cold retests
 - [ ] Release packaging, signed hashes
 

@@ -4,7 +4,7 @@ sys.path.insert(0,str(pathlib.Path(__file__).resolve().parent.parent/"src/agent-
 sys.path.insert(0,str(pathlib.Path(__file__).resolve().parent.parent/"src/validators"))
 sys.path.insert(0,str(pathlib.Path(__file__).resolve().parent.parent/"src/hands-mcp"))
 from loopguard import LoopGuard,LoopStop
-import protocol, validators, server
+import protocol, validators, server, uia_driver
 class T(unittest.TestCase):
     def test_loop(self):
         g=LoopGuard(); g.record("click","1","ok")
@@ -22,3 +22,16 @@ class T(unittest.TestCase):
         self.assertFalse(server.call("delete",approved=True)["ok"])
         self.assertTrue(server.call("screenshot")["ok"])
 if __name__=="__main__": unittest.main()
+
+class T2(unittest.TestCase):
+    def test_uia_driver_import_safe(self):
+        self.assertTrue(hasattr(uia_driver, "WindowsUIADriver"))
+    def test_hands_mock_driver_verify(self):
+        class Fake:
+            size=(10,10)
+            def __init__(self): self.n=0
+            def screenshot(self): self.n+=1; return bytes([self.n])
+            def act(self,tool,args): return {"did":tool}
+        d=Fake(); before=server.observe(d)["sha256"]
+        self.assertTrue(server.call("click",{"x":1,"y":2},approved=True,driver=d)["ok"])
+        self.assertTrue(server.call("verify",{"before_hash":before},driver=d)["changed"])

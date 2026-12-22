@@ -8,7 +8,7 @@
 - [x] Secret scan, manifest hashes, tests, CI
 
 ## Next
-- [ ] Real Windows UIA driver behind Hands interface
+- [x] Real Windows UIA driver behind Hands interface (v0.2)
 - [ ] Screenshot/OCR observe pipeline with redaction
 - [ ] Pairing API for mobile PWA, short-lived codes
 - [ ] Temporal memory reference store, synthetic tests

@@ -31,6 +31,6 @@ flowchart TD
    device, preserve evidence, verify before reconnect.
 
 ## Anti-patterns
-Binding 0.0.0.0 for convenience, serving home directory, long-lived
+Binding all interfaces for convenience, serving home directory, long-lived
 tokens in phone/browser storage, public tunnels without approval,
 blind registry/firewall changes.

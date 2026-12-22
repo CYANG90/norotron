@@ -78,12 +78,17 @@ Network: loopback, firewall, private VPN
     binding, RAG abstain escalation, state-aware LoopGuard keys) and
     scheduled-sweep guards (kill switch, overlap lock, triage gate).
 
-## Quick start
+## Quick start (one command)
+No required dependencies. Python 3.11+ only.
+
 ```bash
-python3 -m unittest discover tests -v
-python3 scripts/secret_scan.py .
-python3 scripts/verify.py
+python3 scripts/check.py   # compile + tests + secret scan + verify + demo
+python3 scripts/demo.py    # synthetic demo only
+./scripts/install.sh       # same verification, no downloads
 ```
+
+Windows: `scripts\install.ps1`. Optional Windows hands dependencies:
+`pip install -r src/hands-mcp/requirements-windows.txt`.
 Install a local model host and official weights separately, see
 `docs/install-windows.md`. Weights are never shipped in this repo.
 
@@ -103,10 +108,9 @@ See `docs/roadmap.md`.
 ## License
 Apache-2.0. See `LICENSE`.
 
-## RAG, Vault, Security
-- [RAG architecture](docs/rag-architecture.md)
-- [Neural Vault detailed design](docs/neural-vault-detailed.md)
-- [Security architecture](docs/security-architecture.md)
-- [Network security](docs/network-security.md)
-- [Architectural seams](docs/architectural-seams.md)
-- [Scheduled security sweep](docs/scheduled-security-sweep.md)
+## Docs
+Start with the [documentation map](docs/README.md). Key pages:
+[threat model](docs/threat-model.md),
+[ADR 0001](docs/adr/0001-local-first-ask-first.md),
+[architectural seams](docs/architectural-seams.md),
+[dependency scan](docs/dependency-scan.md).

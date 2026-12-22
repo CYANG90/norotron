@@ -64,3 +64,8 @@ See `docs/roadmap.md`.
 
 ## License
 Apache-2.0. See `LICENSE`.
+
+## RAG, Vault, Security
+- [RAG architecture](docs/rag-architecture.md)
+- [Neural Vault detailed design](docs/neural-vault-detailed.md)
+- [Security architecture](docs/security-architecture.md)

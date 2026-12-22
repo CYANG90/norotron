@@ -1,7 +1,7 @@
 a6df30577c54a7df8d2117d02d1193ccdb4201144682374477bd10fc7fc91987  ./.github/workflows/tests.yml
 4147a6533b6dd344f6f07db438b6ee39f3c5d28ca9749ae728972d212ee3a3b9  ./.gitignore
 cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30  ./LICENSE
-ef5e05e997d03e8d3213fd41fd41d21262071fd20826927c0407b134ad73fdab  ./README.md
+e39de3bd95227c99ee3ca67f30e94c1b43225b42513b659457e01bf6ca79a5c5  ./README.md
 f1e84b2681975bfe6f27f5601682e3f0f84c48394c6e0fba5e1804bda32927bf  ./SECURITY.md
 f5629372f2d6bdff5b1259cc75273328b575b8486feeba11243db5a26a3b54b4  ./assets/norotron-banner-v3.png
 54ae7be3563c0d83e6e8be7537abece77095eff4df04f64f7e47e4b3aed784f0  ./assets/norotron-demo.gif
@@ -14,8 +14,11 @@ e89e98eeedf1372b3c304d4ae92c17fff5dd2a3259966cb8c3dd61c5d03ce02e  ./docs/desktop
 7fa58e19ba4abadbde7efff5082cc71c43579749bc6f4231f7000a86aab6f0e6  ./docs/hands-uia-driver.md
 e73914908e2f71f23bcf222f601c6001a006f6173026b3f987cf35bd27f5157a  ./docs/install-windows.md
 8e25b6515ce53cec91b8504fb230c5b1c7dac81e4e7be031fe5303a393431967  ./docs/neural-vault-design.md
-5a4984e9f07a1e2b2c225fa70b375fd2a1e2d1dcae25c9d11f264027c730e357  ./docs/roadmap.md
+76d2ef22c03c4ef9abb04d8205a6e67667895799d751e99c0f738a58b03eb328  ./docs/neural-vault-detailed.md
+bd45681daa71730ef132a67ecf35b8f388b8211e5d255df8b9986114d0d9cf31  ./docs/rag-architecture.md
+b3dc525c86f3bd9c5b5cbfe17e82b1c843be37f5eec5e5ac803bc10efb38bb81  ./docs/roadmap.md
 4be7bab42039171c61cdd1cae7c928cacc8b04590abcd918f1b55ff019288570  ./docs/safety-hardcodes.md
+7ba970d9cef2786fa1623fff17ece52ce20cc0698c98a22b3677da1edc41ab2e  ./docs/security-architecture.md
 245640584f603508a30b2a617493fbb798313fced7225fd4047a45dc97066d96  ./docs/training-method.md
 1c3b683586b2f4c8c81753de3cd7221b2c060f4e62ea7892af9ac0c3f70e176f  ./examples/drills/drill-verify.md
 64762eddadae24cf254784694253c7ed1fc82baf7e17c10a957486568b900ae0  ./examples/synthetic-memory/records.json
@@ -38,5 +41,7 @@ cea366108b37b1aee963ad9d9d74b43031b2cc7dfc48c49b957006e0982f9fc4  ./src/hands-mc
 a253c95eaa0cb44d253487b8c8178ee263da04d23e212e2470dbc3d1993806b6  ./src/hands-mcp/server.py
 def5cb5aba683f03803e76fe11f76fcd31938d2fc4eab1676eefec88d54caaa1  ./src/hands-mcp/uia_driver.py
 59a8aa8b2ba07f706d424a537038cac7fd03d58cd20418a9d46cf039d6e8bff3  ./src/loopguard/loopguard.py
+e691e0f001c3b394f879d84e5e74b092242711db3e5eedad26c2eff93532f909  ./src/memory/README.md
+6e53d8b0eaca3326fdeefde5348ac6af56d3907abbf94dae6521d6dfc235b90c  ./src/memory/temporal_store.py
 3703b52324db2256fbb24b6868d737b787276d70dc510a1e60c8eb029ffb3be5  ./src/validators/validators.py
-4a3ef6d12658e79f59f32b7e54d016520849963b3e723821f5d708d0f99e6cd1  ./tests/test_core.py
+ac518259e48a285fbe35f79ca6b3c17943ec8297c02da49fcfe458df64770ffd  ./tests/test_core.py

@@ -10,9 +10,10 @@
 A clean-room reference architecture for a private local agent, designed and
 directed by an aspiring AI architect: local model host, computer-use UIA
 hands, LoopGuard, safety gates, Neural Vault temporal memory, RAG design,
-OCR redaction, agent protocol, training drills, desktop companion, and
-mobile PWA pairing. Private system stays local, public package contains no
-personal data, secrets, or private memory.
+OCR redaction, a scheduled security sweep, agent protocol, training
+drills, desktop companion, and mobile PWA pairing. Private system stays
+local, public package contains no personal data, secrets, or private
+memory.
 
 ![NOROTRON demo](assets/norotron-demo.gif)
 
@@ -35,6 +36,9 @@ flowchart TD
     PWA --> Core
     Core --> Security[Security: ask-first, quarantine]
     Security --> Network[Network: loopback, firewall, private VPN]
+    Scheduler[Scheduler: quiet hour, kill switch] --> Sweep[Security sweep: slices, workers, triage gate]
+    Sweep -->|alert: high, tamper, incomplete| Owner
+    Sweep --> Security
 ```
 
 ## Layers
@@ -48,8 +52,9 @@ flowchart TD
 8. `mobile-pwa/` — installable phone companion, status/approvals/chat mock.
 9. `desktop-companion/` — desktop status/health companion.
 10. `examples/` — synthetic memory + drills.
-11. `src/security/` — seam guards: shared OCR/UIA redaction, approval
-    binding (TOCTOU), RAG abstain escalation, state-aware LoopGuard keys.
+11. `src/security/` — seam guards (shared OCR/UIA redaction, approval
+    binding, RAG abstain escalation, state-aware LoopGuard keys) and
+    scheduled-sweep guards (kill switch, overlap lock, triage gate).
 
 ## Quick start
 ```bash
@@ -82,3 +87,4 @@ Apache-2.0. See `LICENSE`.
 - [Security architecture](docs/security-architecture.md)
 - [Network security](docs/network-security.md)
 - [Architectural seams](docs/architectural-seams.md)
+- [Scheduled security sweep](docs/scheduled-security-sweep.md)

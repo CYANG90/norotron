@@ -1,4 +1,4 @@
-# Architecture v0.4
+# Architecture
 
 ```mermaid
 flowchart TD
@@ -15,6 +15,9 @@ flowchart TD
     Owner --> Pair[PWA pairing short-lived code]
     Pair --> PWA[Mobile PWA approvals]
     PWA --> Core
+    Scheduler[Scheduler quiet hour kill switch] --> Sweep[Security sweep slices workers triage gate]
+    Sweep -->|alert high tamper incomplete| Owner
+    Sweep --> Security
 ```
 
 Principles: owner authority, execution separated from verification, no
@@ -22,3 +25,5 @@ COMPLETED before VERIFYING with evidence, preserve desktop state,
 minimum disclosure, originals preserved, superseded never current.
 Seam guards (shared redaction, approval TOCTOU binding, abstain
 escalation, state-aware loop keys): see `architectural-seams.md`.
+Scheduled sweep (quiet-hour slices, sequential workers, fail-closed
+triage gate, signed baseline): see `scheduled-security-sweep.md`.

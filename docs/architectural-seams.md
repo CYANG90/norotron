@@ -1,8 +1,10 @@
 # Architectural Seams
 
-Four boundaries where a local agent can leak, drift, hallucinate, or
-spin — and the guard placed on each. Reference implementation:
-`src/security/seams.py`, covered by `tests/test_core.py` (class `T5`).
+Boundaries where a local agent can leak, drift, hallucinate, spin,
+or quietly stop watching — and the guard placed on each. Reference
+implementation: `src/security/seams.py`, covered by
+`tests/test_core.py` (class `T5`); the scheduled sweep adds
+`src/security/scheduled_sweep.py` (class `T6`).
 
 ## 1. UIA text leaks around OCR redaction
 
@@ -46,9 +48,21 @@ instead of raw step count: a state-advancing retry gets a new key,
 while a true repeat — same action, same target, same state — still
 trips the guard.
 
+## 5. Scheduled sweep: incomplete must never read as clean
+
+A daily security sweep has its own seam: a partial scan that
+reports "clean" is worse than no scan, because it manufactures
+confidence. The sweep guards (`scheduled_sweep.py`) fail closed —
+kill switch honored, one run at a time under an overlap lock,
+findings deduped by (worker, item) at highest severity, and a
+triage gate where any worker error, truncated slice, or missing
+slice forces review. Alerts fire only on high/critical findings,
+baseline tampering, or incompleteness. Full process:
+`scheduled-security-sweep.md`.
+
 ## Status
 
 Clean-room reference guards with synthetic tests. The owner wires
-them into Hands, the PWA approval flow, the agent core, and
-LoopGuard; they do not replace pairing/auth, transport security, or
-ask-first approval itself.
+them into Hands, the PWA approval flow, the agent core, LoopGuard,
+and the OS scheduler; they do not replace pairing/auth, transport
+security, or ask-first approval itself.

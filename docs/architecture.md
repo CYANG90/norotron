@@ -1,26 +1,19 @@
-# Architecture
+# Architecture v0.4
 
-```
-Owner (authority)
-  |-- Desktop companion (status, health, approvals)
-  |-- Mobile PWA (status, approvals, chat mock; no token storage)
-  v
-Agent core (local model host, official weights, hash-verified)
-  |-- Prompts/templates (personality, hardcodes, teach cards)
-  |-- Neural Vault design (temporal evidence memory, synthetic examples)
-  |-- Validators (strict JSON, estimative, completion evidence)
-  |-- LoopGuard (identical act x2 / idle poll x3 / caps, fail-closed)
-  |-- Agent protocol (negotiate, message IDs, integrity, retry)
-  v
-Hands (observe -> plan -> act -> verify)
-  screenshot / UIA tree / OCR / mouse / keyboard, Ask-first gates
+```mermaid
+flowchart TD
+    Owner[Owner authority] --> Core[Agent core local model]
+    Core --> Vault[Neural Vault temporal evidence]
+    Vault --> RAG[RAG hybrid retrieval provenance abstain]
+    Core --> Hands[Hands UIA observe act verify]
+    Hands --> Redact[OCR redaction]
+    Core --> Guard[LoopGuard]
+    Core --> Security[Security ask-first quarantine loopback]
+    Owner --> Pair[PWA pairing short-lived code]
+    Pair --> PWA[Mobile PWA approvals]
+    PWA --> Core
 ```
 
-Principles: owner authority; execution separated from verification; no
-COMPLETED before VERIFYING with evidence; same tool+args+result twice means
-stop, change route, report once; preserve desktop state; minimum disclosure.
-
-Memory design (Neural Vault pattern): original evidence preserved, summaries
-are views never replacements, hash = integrity not truth, temporal
-active/superseded/disputed states with recorded/valid dates, superseded facts
-never served as current, retrieval metrics never quoted as answer quality.
+Principles: owner authority, execution separated from verification, no
+COMPLETED before VERIFYING with evidence, preserve desktop state,
+minimum disclosure, originals preserved, superseded never current.

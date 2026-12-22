@@ -16,8 +16,30 @@ flowchart TD
     Pair --> PWA[Mobile PWA approvals]
     PWA --> Core
     Scheduler[Scheduler quiet hour kill switch] --> Sweep[Security sweep slices workers triage gate]
-    Sweep -->|alert high tamper incomplete| Owner
+    Sweep -->|Alerts: high, tamper, incomplete| Owner
     Sweep --> Security
+```
+
+```plaintext
+Owner: authority
+Security: ask-first, quarantine
+Alerts: high, tamper, incomplete
+
+Agent core: local model host
+Neural Vault: temporal evidence
+RAG: hybrid retrieve, rerank, provenance, abstain
+LoopGuard: stop loops
+
+Protocol: IDs, integrity
+Validators: evidence
+Shared OCR + UIA redaction: before Vault/PWA
+
+Hands UIA: observe, act, verify
+Desktop: screenshot, UIA, input
+
+Pairing: short-lived code, owner approval
+Mobile PWA: status, approvals
+Network: loopback, firewall, private VPN
 ```
 
 Principles: owner authority, execution separated from verification, no

@@ -8,6 +8,7 @@ flowchart TD
     Core --> Hands[Hands UIA observe act verify]
     Hands --> Redact[OCR redaction]
     Core --> Guard[LoopGuard]
+    Security --> Network[Network loopback firewall VPN]
     Core --> Security[Security ask-first quarantine loopback]
     Owner --> Pair[PWA pairing short-lived code]
     Pair --> PWA[Mobile PWA approvals]

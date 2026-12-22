@@ -18,14 +18,18 @@ agent protocol, training drills, desktop companion, and mobile PWA companion.
 ```mermaid
 flowchart TD
     Owner[Owner: authority] --> Core[Agent core: local model host]
-    Core --> Vault[Neural Vault design: temporal evidence memory]
-    Core --> Guard[LoopGuard: stop loops, fail closed]
-    Core --> Proto[Agent protocol: negotiate, IDs, integrity]
-    Core --> Valid[Validators: JSON, estimates, completion evidence]
-    Core --> Hands[Hands: observe, plan, act, verify]
-    Hands --> Desktop[Desktop: screenshot, UIA, mouse, keyboard]
-    Owner --> PWA[Mobile PWA: status, approvals, chat]
+    Core --> Vault[Neural Vault: temporal evidence]
+    Vault --> RAG[RAG: hybrid retrieve, rerank, provenance, abstain]
+    Core --> Guard[LoopGuard: stop loops]
+    Core --> Proto[Protocol: IDs, integrity]
+    Core --> Valid[Validators: evidence]
+    Core --> Hands[Hands UIA: observe, act, verify]
+    Hands --> Redact[OCR redaction: before storage/share]
+    Hands --> Desktop[Desktop: screenshot, UIA, input]
+    Owner --> Pair[Pairing: short-lived code, owner approval]
+    Pair --> PWA[Mobile PWA: status, approvals]
     PWA --> Core
+    Core --> Security[Security gates: ask-first, quarantine, loopback]
 ```
 
 ## Layers
@@ -56,7 +60,7 @@ Local servers bind `127.0.0.1` only. Ask-first by default.
 
 ## Status / honesty
 Reference architecture, not a turnkey clone of any private system. Hands UIA driver (v0.2, Windows) is safe-by-default: observe/verify work locally, act tools require
-approval or a named scope, destructive tools are blocked. PWA is a mock.
+approval or a named scope, destructive tools are blocked. PWA pairing reference included.
 Measure your own agent; do not quote anyone else's scores.
 
 ## Roadmap

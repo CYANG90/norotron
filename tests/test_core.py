@@ -1,0 +1,24 @@
+import sys,pathlib,unittest
+sys.path.insert(0,str(pathlib.Path(__file__).resolve().parent.parent/"src/loopguard"))
+sys.path.insert(0,str(pathlib.Path(__file__).resolve().parent.parent/"src/agent-protocol"))
+sys.path.insert(0,str(pathlib.Path(__file__).resolve().parent.parent/"src/validators"))
+sys.path.insert(0,str(pathlib.Path(__file__).resolve().parent.parent/"src/hands-mcp"))
+from loopguard import LoopGuard,LoopStop
+import protocol, validators, server
+class T(unittest.TestCase):
+    def test_loop(self):
+        g=LoopGuard(); g.record("click","1","ok")
+        with self.assertRaises(LoopStop): g.record("click","1","ok")
+    def test_protocol(self):
+        d=protocol.Deduper(); m=protocol.envelope({"a":1})
+        self.assertEqual(d.accept(m),"OK"); self.assertEqual(d.accept(m),"E_DUPLICATE")
+        self.assertEqual(protocol.negotiate({"schemas":["norotron-link/1"]})["schema"],"norotron-link/1")
+    def test_validators(self):
+        self.assertTrue(validators.strict_json('{"a":1}',["a"])[0])
+        self.assertFalse(validators.estimative_ok("about 60-65%"))
+        self.assertTrue(validators.completion_ok({"task_id":"1","status":"COMPLETED","evidence":"x"}))
+    def test_hands(self):
+        self.assertFalse(server.call("click")["ok"])
+        self.assertFalse(server.call("delete",approved=True)["ok"])
+        self.assertTrue(server.call("screenshot")["ok"])
+if __name__=="__main__": unittest.main()

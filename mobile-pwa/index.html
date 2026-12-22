@@ -1,0 +1,13 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>NOROTRON Companion</title><link rel="manifest" href="manifest.webmanifest">
+<link rel="stylesheet" href="style.css"></head><body>
+<header><h1>NOROTRON Companion</h1><span id="status" class="pill">offline mock</span></header>
+<main>
+<section><h2>Pair</h2><p>Enter the short-lived pairing code shown on your desktop. No bridge token is stored on this phone.</p>
+<input id="code" inputmode="numeric" placeholder="6-digit code" maxlength="6"><button id="pair">Pair</button><p id="pairMsg"></p></section>
+<section><h2>Approvals</h2><div id="approvals"><p>No pending approvals (mock).</p></div></section>
+<section><h2>Chat</h2><div id="log" aria-live="polite"></div>
+<input id="msg" placeholder="Message your local agent"><button id="send">Send</button></section>
+<section><h2>Tasks</h2><ul id="tasks"><li>Example task — VERIFYING</li></ul></section>
+</main><script src="app.js"></script></body></html>

@@ -1,0 +1,14 @@
+*.gguf
+*.safetensors
+*.bin
+*.db
+*.sqlite*
+.env
+*token*
+*secret*
+__pycache__/
+node_modules/
+dist/
+*.zip
+logs/
+screenshots/

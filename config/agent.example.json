@@ -1,0 +1,7 @@
+{
+  "agent_name": "{{AGENT_NAME}}",
+  "model_host_url": "http://127.0.0.1:PORT",
+  "hands_bind": "127.0.0.1",
+  "ask_first": true,
+  "auto_scopes": []
+}

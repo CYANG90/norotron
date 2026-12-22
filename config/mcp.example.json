@@ -1,0 +1,5 @@
+{
+  "mcpServers": {
+    "hands": {"command": "python", "args": ["src/hands-mcp/server.py"], "env": {}}
+  }
+}

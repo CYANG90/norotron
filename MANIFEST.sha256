@@ -1,7 +1,10 @@
+a6df30577c54a7df8d2117d02d1193ccdb4201144682374477bd10fc7fc91987  ./.github/workflows/tests.yml
 4147a6533b6dd344f6f07db438b6ee39f3c5d28ca9749ae728972d212ee3a3b9  ./.gitignore
 cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30  ./LICENSE
-510ad7035e131bf7217f5502fb6c6ab67a648092d19652dce18c5cfd44aab858  ./README.md
+f4ae838e854a87f3b80c4f8edaaf593fc42e9b84676898a334b49896b309d52a  ./README.md
 f1e84b2681975bfe6f27f5601682e3f0f84c48394c6e0fba5e1804bda32927bf  ./SECURITY.md
+f5629372f2d6bdff5b1259cc75273328b575b8486feeba11243db5a26a3b54b4  ./assets/norotron-banner-v3.png
+54ae7be3563c0d83e6e8be7537abece77095eff4df04f64f7e47e4b3aed784f0  ./assets/norotron-demo.gif
 dcb03e5a39ffa6a1bcb4726d2dbf72c2eea31413454770a9d0ec20fe4ad6af43  ./config/agent.example.json
 fcd70de129ec8bff4d509caa806051dd9ad490d5a66ce109f0d7d78cab25745d  ./config/mcp.example.json
 dc53534b3724f5f0742237ef05d5bc733b9cecd87a300a0fbd864ff3ad01117a  ./desktop-companion/README.md
@@ -9,6 +12,8 @@ dc53534b3724f5f0742237ef05d5bc733b9cecd87a300a0fbd864ff3ad01117a  ./desktop-comp
 bf69104e15fde578ab8ae42724f9834d50014b50cddc580f8e7d823ee2774cb1  ./docs/architecture.md
 e89e98eeedf1372b3c304d4ae92c17fff5dd2a3259966cb8c3dd61c5d03ce02e  ./docs/desktop-companion.md
 e73914908e2f71f23bcf222f601c6001a006f6173026b3f987cf35bd27f5157a  ./docs/install-windows.md
+8e25b6515ce53cec91b8504fb230c5b1c7dac81e4e7be031fe5303a393431967  ./docs/neural-vault-design.md
+a0e678c1cd1a5ff5eff354015932322f7165d28910ca7920bb66bb0d7bb991ea  ./docs/roadmap.md
 4be7bab42039171c61cdd1cae7c928cacc8b04590abcd918f1b55ff019288570  ./docs/safety-hardcodes.md
 245640584f603508a30b2a617493fbb798313fced7225fd4047a45dc97066d96  ./docs/training-method.md
 1c3b683586b2f4c8c81753de3cd7221b2c060f4e62ea7892af9ac0c3f70e176f  ./examples/drills/drill-verify.md
@@ -28,7 +33,7 @@ d07fa31d7005719315a82182ff027a6b7cef60f3eac3087dc8a19bcebeb8eb12  ./scripts/inst
 5ce1b697a82dbfdaa66b0cbddf632c385660deb55a1d5fe0fa0d1d3121dc82dd  ./scripts/verify.py
 0c52f71b1f42384116ee02818a47192530a2331f9c98fa13b6b20286489e400a  ./src/agent-protocol/protocol.py
 82af390996b398b096c30b932a120061d9dfc66544fe815d3e13662868f5db19  ./src/hands-mcp/README.md
-3d49c8b5bd9df3bea3e8370b64821b1db6088a8fb95b7cf5c1f554fbf420f12d  ./src/hands-mcp/server.py
+a253c95eaa0cb44d253487b8c8178ee263da04d23e212e2470dbc3d1993806b6  ./src/hands-mcp/server.py
 59a8aa8b2ba07f706d424a537038cac7fd03d58cd20418a9d46cf039d6e8bff3  ./src/loopguard/loopguard.py
 3703b52324db2256fbb24b6868d737b787276d70dc510a1e60c8eb029ffb3be5  ./src/validators/validators.py
 6aa85dadec754e999b382e8c47cb0e5cd8b0781ac92b2bec7dd77db50cabaa01  ./tests/test_core.py

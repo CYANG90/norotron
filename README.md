@@ -7,9 +7,12 @@
 [![Local-first](https://img.shields.io/badge/local--first-private%20by%20design-black.svg)](#privacy)
 [![Clean-room](https://img.shields.io/badge/clean--room-no%20personal%20data-black.svg)](#privacy)
 
-A clean-room reference architecture for a private local agent: local model
-host, computer-use hands, LoopGuard, safety gates, temporal memory design,
-agent protocol, training drills, desktop companion, and mobile PWA companion.
+A clean-room reference architecture for a private local agent, designed and
+directed by an aspiring AI architect: local model host, computer-use UIA
+hands, LoopGuard, safety gates, Neural Vault temporal memory, RAG design,
+OCR redaction, agent protocol, training drills, desktop companion, and
+mobile PWA pairing. Private system stays local, public package contains no
+personal data, secrets, or private memory.
 
 ![NOROTRON demo](assets/norotron-demo.gif)
 

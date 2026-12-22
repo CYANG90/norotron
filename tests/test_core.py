@@ -7,7 +7,7 @@ sys.path.insert(0,str(pathlib.Path(__file__).resolve().parent.parent/"src/memory
 sys.path.insert(0,str(pathlib.Path(__file__).resolve().parent.parent/"src/pairing"))
 sys.path.insert(0,str(pathlib.Path(__file__).resolve().parent.parent/"src/security"))
 from loopguard import LoopGuard,LoopStop
-import protocol, validators, server, uia_driver, temporal_store, redaction, pairing, seams
+import protocol, validators, server, uia_driver, temporal_store, redaction, pairing, seams, scheduled_sweep
 class T(unittest.TestCase):
     def test_loop(self):
         g=LoopGuard(); g.record("click","1","ok")
@@ -88,3 +88,70 @@ class T5(unittest.TestCase):
         self.assertEqual(a,seams.loop_key("click","save",{"step":1}))
         self.assertNotEqual(a,seams.loop_key("click","save",{"step":2}))
         self.assertNotEqual(a,seams.loop_key("click","cancel",{"step":1}))
+
+class T6(unittest.TestCase):
+    def test_kill_switch_and_overlap_lock(self):
+        import tempfile, pathlib as pl
+        with tempfile.TemporaryDirectory() as td:
+            off=pl.Path(td)/"sweep.off"
+            self.assertFalse(scheduled_sweep.kill_switch_present(off))
+            off.write_text("")
+            self.assertTrue(scheduled_sweep.kill_switch_present(off))
+            lock=scheduled_sweep.OverlapLock(pl.Path(td)/"sweep.lock")
+            self.assertTrue(lock.acquire())
+            self.assertFalse(scheduled_sweep.OverlapLock(
+                pl.Path(td)/"sweep.lock").acquire())
+            self.assertTrue(lock.release())
+            with scheduled_sweep.OverlapLock(pl.Path(td)/"sweep.lock"):
+                pass
+            self.assertTrue(scheduled_sweep.OverlapLock(
+                pl.Path(td)/"sweep.lock").acquire())
+    def test_batch_items_budget(self):
+        items=[{"item":"a"*40},{"item":"b"*40},{"item":"c"*40}]
+        batches=scheduled_sweep.batch_items(items,110)
+        self.assertEqual([len(b) for b in batches],[2,1])
+        self.assertEqual(scheduled_sweep.batch_items([],100),[])
+        with self.assertRaises(ValueError):
+            scheduled_sweep.batch_items(items,0)
+    def test_dedupe_keeps_highest_severity(self):
+        results={"network":{"findings":[
+            {"item":"Listener  Example","severity":"low"},
+            {"item":"listener example","severity":"high"},
+            {"item":"other","severity":"info"}],
+            "items_scanned":3}}
+        out=scheduled_sweep.dedupe_findings(results)
+        found=out["network"]["findings"]
+        self.assertEqual(len(found),2)
+        self.assertEqual(found[0]["severity"],"high")
+        self.assertEqual(len(results["network"]["findings"]),3)
+    def test_triage_gate_fail_closed(self):
+        clean={s:{"findings":[{"item":"x","severity":"low"}]}
+               for s in scheduled_sweep.SLICES}
+        gate=scheduled_sweep.triage_gate(clean)
+        self.assertTrue(gate["clean"]); self.assertFalse(gate["alert"])
+        truncated=dict(clean); truncated["files"]={"findings":[],"truncated":True}
+        gate=scheduled_sweep.triage_gate(truncated)
+        self.assertTrue(gate["incomplete_scan"]); self.assertTrue(gate["alert"])
+        self.assertFalse(gate["clean"])
+        missing={s:clean[s] for s in scheduled_sweep.SLICES[:3]}
+        self.assertTrue(scheduled_sweep.triage_gate(missing)["alert"])
+        errored=dict(clean); errored["network"]={"findings":[],"error":"timeout"}
+        self.assertTrue(scheduled_sweep.triage_gate(errored)["alert"])
+        high=dict(clean)
+        high["persistence"]={"findings":[{"item":"y","severity":"critical"}]}
+        gate=scheduled_sweep.triage_gate(high)
+        self.assertTrue(gate["has_high_risk"]); self.assertTrue(gate["alert"])
+        self.assertTrue(scheduled_sweep.triage_gate(
+            clean,baseline_tampered=True)["alert"])
+    def test_baseline_hmac_and_retention(self):
+        key=b"synthetic-test-key"
+        digest=scheduled_sweep.sign_baseline(b"baseline-bytes",key)
+        self.assertTrue(scheduled_sweep.verify_baseline(
+            b"baseline-bytes",key,digest))
+        self.assertFalse(scheduled_sweep.verify_baseline(
+            b"tampered-bytes",key,digest))
+        names=[f"security_sweep_2026-12-{d:02d}.md" for d in range(1,32)]
+        plan=scheduled_sweep.retention_plan(names,keep=30)
+        self.assertEqual(len(plan["keep"]),30)
+        self.assertEqual(plan["prune"],["security_sweep_2026-12-01.md"])
+        self.assertEqual(scheduled_sweep.retention_plan(names,keep=0)["keep"],[])

@@ -4,8 +4,9 @@ sys.path.insert(0,str(pathlib.Path(__file__).resolve().parent.parent/"src/agent-
 sys.path.insert(0,str(pathlib.Path(__file__).resolve().parent.parent/"src/validators"))
 sys.path.insert(0,str(pathlib.Path(__file__).resolve().parent.parent/"src/hands-mcp"))
 sys.path.insert(0,str(pathlib.Path(__file__).resolve().parent.parent/"src/memory"))
+sys.path.insert(0,str(pathlib.Path(__file__).resolve().parent.parent/"src/pairing"))
 from loopguard import LoopGuard,LoopStop
-import protocol, validators, server, uia_driver, temporal_store
+import protocol, validators, server, uia_driver, temporal_store, redaction, pairing
 class T(unittest.TestCase):
     def test_loop(self):
         g=LoopGuard(); g.record("click","1","ok")
@@ -44,3 +45,13 @@ class T3(unittest.TestCase):
         self.assertEqual([r["text"] for r in s.current()],["favorite color orange"])
         self.assertEqual(len(s.search_current("blue")),0)
         s.dispute(b["id"]); self.assertEqual(len(s.current()),0)
+
+class T4(unittest.TestCase):
+    def test_redaction(self):
+        sample="a"+"@"+"b.com"; out,hits=redaction.redact_text(f"mail {sample} call 555-123-4567")
+        self.assertNotIn(sample,out); self.assertTrue(hits)
+    def test_pairing(self):
+        p=pairing.Pairing(); code=p.issue_code()
+        self.assertFalse(p.redeem(code)["ok"])
+        self.assertTrue(p.redeem(code,owner_approved=True)["ok"])
+        self.assertTrue(p.revoke()["ok"])

@@ -1,37 +1,67 @@
-# NOROTRON — Local Agent Architecture (Clean-Room Public Package)
+![NOROTRON](assets/norotron-banner-v3.png)
 
-A model-home replica of a private local-agent architecture: local model host,
-computer-use hands, safety gates, temporal memory design, agent protocol,
-training drills, desktop companion, and a mobile PWA companion.
+# NOROTRON — Local-First Agent Architecture
 
-This package contains **no personal data, no model weights, no secrets, no
-chat logs, and no private memory**. Everything here is freshly written generic
-code, templates with placeholders, and synthetic examples.
+[![License](https://img.shields.io/badge/license-Apache--2.0-orange.svg)](LICENSE)
+[![Tests](https://github.com/CYANG90/norotron/actions/workflows/tests.yml/badge.svg)](https://github.com/CYANG90/norotron/actions/workflows/tests.yml)
+[![Local-first](https://img.shields.io/badge/local--first-private%20by%20design-black.svg)](#privacy)
+[![Clean-room](https://img.shields.io/badge/clean--room-no%20personal%20data-black.svg)](#privacy)
+
+A clean-room reference architecture for a private local agent: local model
+host, computer-use hands, LoopGuard, safety gates, temporal memory design,
+agent protocol, training drills, desktop companion, and mobile PWA companion.
+
+![NOROTRON demo](assets/norotron-demo.gif)
+
+## Architecture
+
+```mermaid
+flowchart TD
+    Owner[Owner: authority] --> Core[Agent core: local model host]
+    Core --> Vault[Neural Vault design: temporal evidence memory]
+    Core --> Guard[LoopGuard: stop loops, fail closed]
+    Core --> Proto[Agent protocol: negotiate, IDs, integrity]
+    Core --> Valid[Validators: JSON, estimates, completion evidence]
+    Core --> Hands[Hands: observe, plan, act, verify]
+    Hands --> Desktop[Desktop: screenshot, UIA, mouse, keyboard]
+    Owner --> PWA[Mobile PWA: status, approvals, chat]
+    PWA --> Core
+```
 
 ## Layers
 1. `src/hands-mcp/` — computer-use hands: observe, act, verify. Ask-first.
 2. `src/loopguard/` — identical-action / idle-poll loop breaker, fail-closed.
 3. `src/agent-protocol/` — negotiated, versioned, integrity-checked messages.
 4. `src/validators/` — strict JSON / estimative / completion validators.
-5. `docs/` — architecture, install (Windows), safety hardcodes, training.
-6. `prompts/` — personality + rules templates (placeholders only).
-7. `config/` — example configs (no real hosts, tokens, or paths).
-8. `mobile-pwa/` — installable phone companion (status/approvals/chat mock).
-9. `desktop-companion/` — desktop status/health companion notes + stub.
+5. `docs/` — architecture, Neural Vault design, install, safety, training, roadmap.
+6. `prompts/` — personality + rules templates, placeholders only.
+7. `config/` — example configs, no real hosts, tokens, or paths.
+8. `mobile-pwa/` — installable phone companion, status/approvals/chat mock.
+9. `desktop-companion/` — desktop status/health companion.
 10. `examples/` — synthetic memory + drills.
 
 ## Quick start
 ```bash
-python3 -m pytest tests -q        # or: python3 -m unittest discover tests
+python3 -m unittest discover tests -v
 python3 scripts/secret_scan.py .
+python3 scripts/verify.py
 ```
-Install a local model host and official weights separately (see
-`docs/install-windows.md`); weights are never shipped in this repo.
+Install a local model host and official weights separately, see
+`docs/install-windows.md`. Weights are never shipped in this repo.
+
+## Privacy
+No personal data, no model weights, no secrets, no chat logs, no private
+memory. Fresh generic code, templates with placeholders, synthetic examples.
+Local servers bind `127.0.0.1` only. Ask-first by default.
 
 ## Status / honesty
-Reference architecture, not a turnkey clone of any private system. Hands and
-PWA are safe stubs/mocks: they refuse destructive actions by default and store
-no tokens. Measure your own agent; do not quote anyone else's scores.
+Reference architecture, not a turnkey clone of any private system. Hands
+driver is safe-by-default: observe/verify work locally, act tools require
+approval or a named scope, destructive tools are blocked. PWA is a mock.
+Measure your own agent; do not quote anyone else's scores.
+
+## Roadmap
+See `docs/roadmap.md`.
 
 ## License
 Apache-2.0. See `LICENSE`.

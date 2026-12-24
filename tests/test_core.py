@@ -7,7 +7,7 @@ sys.path.insert(0,str(pathlib.Path(__file__).resolve().parent.parent/"src/memory
 sys.path.insert(0,str(pathlib.Path(__file__).resolve().parent.parent/"src/pairing"))
 sys.path.insert(0,str(pathlib.Path(__file__).resolve().parent.parent/"src/security"))
 from loopguard import LoopGuard,LoopStop
-import protocol, validators, server, uia_driver, temporal_store, redaction, pairing, seams, scheduled_sweep
+import protocol, validators, server, uia_driver, temporal_store, redaction, pairing, seams, scheduled_sweep, sweep_orchestrator
 class T(unittest.TestCase):
     def test_loop(self):
         g=LoopGuard(); g.record("click","1","ok")
@@ -155,3 +155,10 @@ class T6(unittest.TestCase):
         self.assertEqual(len(plan["keep"]),30)
         self.assertEqual(plan["prune"],["security_sweep_2026-12-01.md"])
         self.assertEqual(scheduled_sweep.retention_plan(names,keep=0)["keep"],[])
+
+class T7(unittest.TestCase):
+    def test_orchestrator_zero_skip_and_key_gate(self):
+        self.assertFalse(sweep_orchestrator.plan(0)["run_llm"])
+        self.assertTrue(sweep_orchestrator.plan(3)["run_llm"])
+        with self.assertRaises(SystemExit):
+            sweep_orchestrator.require_key({})

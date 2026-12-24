@@ -10,12 +10,14 @@
 A clean-room reference architecture for a private local agent, designed and
 directed by an aspiring AI architect: local model host, computer-use UIA
 hands, LoopGuard, safety gates, Neural Vault temporal memory, RAG design,
-OCR redaction, a scheduled security sweep, agent protocol, training
+OCR redaction, a fail-closed scheduled security sweep (orchestrator chain, HMAC-sealed baseline, DPAPI-vaulted key, zero-anomaly LLM skip), agent protocol, training
 drills, desktop companion, and mobile PWA pairing. Private system stays
 local, public package contains no personal data, secrets, or private
 memory.
 
 ![NOROTRON demo](assets/norotron-demo.gif)
+
+![NOROTRON architecture](assets/architecture.svg)
 
 ## Architecture
 
@@ -36,7 +38,9 @@ flowchart TD
     PWA --> Core
     Core --> Security[Security: ask-first, quarantine]
     Security --> Network[Network: loopback, firewall, private VPN]
-    Scheduler[Scheduler: quiet hour, kill switch] --> Sweep[Security sweep: slices, workers, triage gate]
+    Scheduler[Scheduler: quiet hour, kill switch] --> Sweep[Sweep orchestrator: prefilter, HMAC verify, triage gate]
+    Sweep -->|0 anomalies| Skip[Skip LLM sub-agents]
+    Sweep -->|anomalies| Workers[LLM sub-agents]
     Sweep -->|Alerts: high, tamper, incomplete| Owner
     Sweep --> Security
 ```
@@ -76,7 +80,10 @@ Network: loopback, firewall, private VPN
 10. `examples/` — synthetic memory + drills.
 11. `src/security/` — seam guards (shared OCR/UIA redaction, approval
     binding, RAG abstain escalation, state-aware LoopGuard keys) and
-    scheduled-sweep guards (kill switch, overlap lock, triage gate).
+    scheduled-sweep guards (kill switch, overlap lock, triage gate) and
+    `sweep_orchestrator.py` (fail-closed chain, shell=False, HMAC
+    baseline, key from OS vault/DPAPI outside workspace, zero-anomaly
+    LLM skip).
 
 ## Quick start (one command)
 No required dependencies. Python 3.11+ only.

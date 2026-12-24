@@ -15,7 +15,9 @@ flowchart TD
     Owner --> Pair[PWA pairing short-lived code]
     Pair --> PWA[Mobile PWA approvals]
     PWA --> Core
-    Scheduler[Scheduler quiet hour kill switch] --> Sweep[Security sweep slices workers triage gate]
+    Scheduler[Scheduler quiet hour kill switch] --> Sweep[Sweep orchestrator prefilter HMAC triage]
+    Sweep -->|0 anomalies skip LLM| Report[Report]
+    Sweep -->|anomalies| Workers[LLM sub-agents]
     Sweep -->|Alerts: high, tamper, incomplete| Owner
     Sweep --> Security
 ```
@@ -47,5 +49,8 @@ COMPLETED before VERIFYING with evidence, preserve desktop state,
 minimum disclosure, originals preserved, superseded never current.
 Seam guards (shared redaction, approval TOCTOU binding, abstain
 escalation, state-aware loop keys): see `architectural-seams.md`.
-Scheduled sweep (quiet-hour slices, sequential workers, fail-closed
-triage gate, signed baseline): see `scheduled-security-sweep.md`.
+Scheduled sweep (orchestrator chain via subprocess shell=False,
+prefilter, HMAC-sealed baseline with key in OS vault/DPAPI outside
+workspace, zero anomalies skips LLM sub-agents, fail-closed triage
+gate): see `scheduled-security-sweep.md`. Architecture picture:
+`assets/architecture.svg`.

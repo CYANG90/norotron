@@ -85,3 +85,18 @@ priority, and alert channel, and chooses the quiet hour, watched
 folders, budgets, and retention count. A sweep that did not run
 (laptop asleep, kill switch on) must be reported as not run,
 never as a clean result.
+
+## Sweep orchestrator (updated architecture)
+
+`sweep_orchestrator.py` chains the pipeline with
+`subprocess.run(..., shell=False)`: verify HMAC baseline seal,
+collect and pre-filter, run LLM sub-agents only when anomalies
+exist, then render the Markdown report. It fails closed if the
+HMAC key is missing or verification fails, and automatically skips
+the LLM sub-agents when the pre-filter finds zero anomalies.
+
+Key storage: the HMAC key lives in an OS vault (Windows DPAPI /
+Credential Manager) outside the workspace, loaded at runtime.
+Plaintext key files beside the baseline or in the workspace weaken
+the seal and are not used. Baseline approval reseals after a
+gated update; normal runs verify before trusting comparisons.

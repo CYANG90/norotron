@@ -6,8 +6,9 @@ sys.path.insert(0,str(pathlib.Path(__file__).resolve().parent.parent/"src/hands-
 sys.path.insert(0,str(pathlib.Path(__file__).resolve().parent.parent/"src/memory"))
 sys.path.insert(0,str(pathlib.Path(__file__).resolve().parent.parent/"src/pairing"))
 sys.path.insert(0,str(pathlib.Path(__file__).resolve().parent.parent/"src/security"))
+sys.path.insert(0,str(pathlib.Path(__file__).resolve().parent.parent/"src/vram-swap"))
 from loopguard import LoopGuard,LoopStop
-import protocol, validators, server, uia_driver, temporal_store, redaction, pairing, seams, scheduled_sweep, sweep_orchestrator
+import protocol, validators, server, uia_driver, temporal_store, redaction, pairing, seams, scheduled_sweep, sweep_orchestrator, vram_swap
 class T(unittest.TestCase):
     def test_loop(self):
         g=LoopGuard(); g.record("click","1","ok")
@@ -162,3 +163,72 @@ class T7(unittest.TestCase):
         self.assertTrue(sweep_orchestrator.plan(3)["run_llm"])
         with self.assertRaises(SystemExit):
             sweep_orchestrator.require_key({})
+
+
+class FakeHost:
+    """In-memory Strata-style host + ComfyUI for vram_swap tests."""
+    def __init__(self, loaded=True, unload_ok=True, render_ok=True):
+        self.loaded=loaded; self.unload_ok=unload_ok; self.render_ok=render_ok
+        self.calls=[]
+    def http(self,url,data=None,key=None,timeout=30.0):
+        self.calls.append(url)
+        if url.endswith("/health"):
+            return {"service":"strata","loaded":self.loaded,"model":"synthetic"}
+        if url.endswith("/unload"):
+            if not self.unload_ok: raise vram_swap.SwapError("HTTP 401")
+            self.loaded=False; return {}
+        if url.endswith("/load"):
+            self.loaded=True; return {}
+        if url.endswith("/prompt"):
+            return {"prompt_id":"p1"}
+        if "/history/" in url:
+            if not self.render_ok:
+                return {"p1":{"status":{"status_str":"error"},"outputs":{}}}
+            return {"p1":{"status":{"status_str":"success","completed":True},
+                          "outputs":{"9":{"images":[{"filename":"x.png"}]}}}}
+        if url.endswith("/free"):
+            return {}
+        raise AssertionError(url)
+
+class T8(unittest.TestCase):
+    def _swap(self,host,**kw):
+        cfg=vram_swap.Config(strata_url="http://127.0.0.1:18501",
+                             poll_interval_sec=0.01,**kw)
+        return vram_swap.VramSwap(cfg,http=host.http,vram=lambda:15000,
+                                  sleep=lambda s:None,log=lambda m:None)
+    def test_swap_happy_path_restores_host(self):
+        host=FakeHost(); entry=self._swap(host).run({"1":{"class_type":"KSampler"}})
+        self.assertTrue(host.loaded); self.assertIn("outputs",entry)
+        order=[c.rsplit("/",1)[-1] for c in host.calls]
+        self.assertLess(order.index("unload"),order.index("prompt"))
+        self.assertLess(order.index("free"),order.index("load"))
+    def test_unload_failure_aborts_before_render(self):
+        host=FakeHost(unload_ok=False)
+        with self.assertRaises(vram_swap.SwapError): self._swap(host).run({"1":{}})
+        self.assertFalse(any(c.endswith("/prompt") for c in host.calls))
+    def test_render_failure_still_restores_host(self):
+        host=FakeHost(render_ok=False)
+        with self.assertRaises(vram_swap.SwapError): self._swap(host).run({"1":{}})
+        self.assertTrue(host.loaded)
+    def test_non_loopback_refused(self):
+        with self.assertRaises(vram_swap.SwapError):
+            vram_swap.VramSwap(vram_swap.Config(comfy_url="http://example.invalid:8188"))
+    def test_key_from_config_file_never_env(self):
+        import tempfile,os
+        with tempfile.TemporaryDirectory() as td:
+            cfg=pathlib.Path(td)/"run.json"
+            cfg.write_text('{"api_key": "synthetic-test-value"}')
+            os.environ.pop("STRATA_API_KEY",None)
+            c=vram_swap.Config(strata_config=str(cfg))
+            self.assertEqual(c.api_key(),"synthetic-test-value")
+            self.assertIsNone(vram_swap.Config(
+                strata_config=str(pathlib.Path(td)/"missing.json")).api_key())
+    def test_discovery_finds_strata_health(self):
+        host=FakeHost()
+        def http(url,data=None,key=None,timeout=30.0):
+            if ":18503/" in url: return host.http(url,data,key,timeout)
+            raise vram_swap.SwapError("unreachable")
+        cfg=vram_swap.Config(poll_interval_sec=0.01)
+        swap=vram_swap.VramSwap(cfg,http=http,vram=lambda:15000,
+                                sleep=lambda s:None,log=lambda m:None)
+        self.assertEqual(swap.strata_url(),"http://127.0.0.1:18503")

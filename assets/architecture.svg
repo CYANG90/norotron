@@ -1,7 +1,7 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="720" viewBox="0 0 1280 720">
-<rect width="1280" height="720" fill="#000"/>
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="890" viewBox="0 0 1280 890">
+<rect width="1280" height="890" fill="#000"/>
 <text x="640" y="70" fill="#fff" font-family="sans-serif" font-size="44" font-weight="bold" text-anchor="middle">NOROTRON Architecture</text>
-<text x="640" y="110" fill="#ff7a00" font-family="sans-serif" font-size="22" text-anchor="middle">Hands - RAG - VAULT - Network Security - Sweep</text>
+<text x="640" y="110" fill="#ff7a00" font-family="sans-serif" font-size="22" text-anchor="middle">Hands - RAG - VAULT - Network Security - Sweep - VRAM Swap</text>
 <rect x="70" y="160" width="340" height="120" rx="16" fill="#111" stroke="#ff7a00" stroke-width="3"/>
 <text x="240" y="215" fill="#fff" font-family="sans-serif" font-size="28" font-weight="bold" text-anchor="middle">Owner</text>
 <text x="240" y="250" fill="#ccc" font-family="sans-serif" font-size="20" text-anchor="middle">authority</text>
@@ -29,4 +29,13 @@
 <rect x="870" y="500" width="340" height="120" rx="16" fill="#111" stroke="#ff7a00" stroke-width="3"/>
 <text x="1040" y="555" fill="#fff" font-family="sans-serif" font-size="28" font-weight="bold" text-anchor="middle">Triage Gate</text>
 <text x="1040" y="590" fill="#ccc" font-family="sans-serif" font-size="20" text-anchor="middle">alert only if earned</text>
+<rect x="70" y="670" width="340" height="120" rx="16" fill="#111" stroke="#ff7a00" stroke-width="3"/>
+<text x="240" y="725" fill="#fff" font-family="sans-serif" font-size="28" font-weight="bold" text-anchor="middle">VRAM Swap</text>
+<text x="240" y="760" fill="#ccc" font-family="sans-serif" font-size="20" text-anchor="middle">unload verify render restore</text>
+<rect x="470" y="670" width="340" height="120" rx="16" fill="#111" stroke="#ff7a00" stroke-width="3"/>
+<text x="640" y="725" fill="#fff" font-family="sans-serif" font-size="28" font-weight="bold" text-anchor="middle">ComfyUI Art</text>
+<text x="640" y="760" fill="#ccc" font-family="sans-serif" font-size="20" text-anchor="middle">image + animation LoRAs</text>
+<rect x="870" y="670" width="340" height="120" rx="16" fill="#111" stroke="#ff7a00" stroke-width="3"/>
+<text x="1040" y="725" fill="#fff" font-family="sans-serif" font-size="28" font-weight="bold" text-anchor="middle">Fail-Closed</text>
+<text x="1040" y="760" fill="#ccc" font-family="sans-serif" font-size="20" text-anchor="middle">no render into a full card</text>
 </svg>

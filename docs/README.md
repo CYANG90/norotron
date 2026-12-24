@@ -24,6 +24,7 @@ canonical page for each topic.
 - [Security architecture](security-architecture.md)
 - [Network security](network-security.md)
 - [Scheduled security sweep](scheduled-security-sweep.md)
+- [VRAM swap: one GPU, two tenants](vram-swap.md)
 - [Safety hardcodes](safety-hardcodes.md)
 - [Dependency scan](dependency-scan.md)
 - [Install on Windows](install-windows.md)

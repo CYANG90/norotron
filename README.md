@@ -10,7 +10,7 @@
 A clean-room reference architecture for a private local agent, designed and
 directed by an aspiring AI architect: local model host, computer-use UIA
 hands, LoopGuard, safety gates, Neural Vault temporal memory, RAG design,
-OCR redaction, a fail-closed scheduled security sweep (orchestrator chain, HMAC-sealed baseline, DPAPI-vaulted key, zero-anomaly LLM skip), agent protocol, training
+OCR redaction, a fail-closed scheduled security sweep (orchestrator chain, HMAC-sealed baseline, DPAPI-vaulted key, zero-anomaly LLM skip), fail-closed VRAM swap (one GPU shared between the local model host and a ComfyUI art renderer: unload, verify, render, restore), agent protocol, training
 drills, desktop companion, and mobile PWA pairing. Private system stays
 local, public package contains no personal data, secrets, or private
 memory.
@@ -43,6 +43,8 @@ flowchart TD
     Sweep -->|anomalies| Workers[LLM sub-agents]
     Sweep -->|Alerts: high, tamper, incomplete| Owner
     Sweep --> Security
+    Core --> Swap[VRAM swap: unload, verify, render, restore]
+    Swap --> Art[ComfyUI art: image + animation LoRAs]
 ```
 
 ```plaintext
@@ -78,7 +80,10 @@ Network: loopback, firewall, private VPN
 8. `mobile-pwa/` — installable phone companion, status/approvals/chat mock.
 9. `desktop-companion/` — desktop status/health companion.
 10. `examples/` — synthetic memory + drills.
-11. `src/security/` — seam guards (shared OCR/UIA redaction, approval
+11. `src/vram-swap/` — fail-closed GPU tenant swap between the model
+    host and ComfyUI: verified unload, render, verified reload.
+    Loopback only, key from environment, dynamic host discovery.
+12. `src/security/` — seam guards (shared OCR/UIA redaction, approval
     binding, RAG abstain escalation, state-aware LoopGuard keys) and
     scheduled-sweep guards (kill switch, overlap lock, triage gate) and
     `sweep_orchestrator.py` (fail-closed chain, shell=False, HMAC

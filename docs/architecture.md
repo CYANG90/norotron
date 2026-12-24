@@ -52,5 +52,7 @@ escalation, state-aware loop keys): see `architectural-seams.md`.
 Scheduled sweep (orchestrator chain via subprocess shell=False,
 prefilter, HMAC-sealed baseline with key in OS vault/DPAPI outside
 workspace, zero anomalies skips LLM sub-agents, fail-closed triage
-gate): see `scheduled-security-sweep.md`. Architecture picture:
+gate): see `scheduled-security-sweep.md`. VRAM swap (one GPU, model
+host and ComfyUI renderer as verified tenants, fail-closed unload
+and reload): see `vram-swap.md`. Architecture picture:
 `assets/architecture.svg`.

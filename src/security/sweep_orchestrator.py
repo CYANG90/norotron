@@ -16,7 +16,7 @@ def run_step(label, cmd, timeout=300):
         res = subprocess.run(cmd, capture_output=True, text=True,
                              shell=False, timeout=timeout)
     except subprocess.TimeoutExpired:
-        print(f"FAIL-CLOSED: {label} timed out", file=sys.stderr); raise SystemExit(2)
+        print(f"FAIL-CLOSED: {label} timed out", file=sys.stderr); raise SystemExit(2) from None
     if res.returncode != 0:
         print(f"FAIL-CLOSED: {label} -> {res.stderr.strip()}", file=sys.stderr)
         raise SystemExit(res.returncode)

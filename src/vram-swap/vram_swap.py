@@ -42,9 +42,9 @@ import urllib.error
 import urllib.parse
 import urllib.request
 import uuid
+from collections.abc import Callable
 from dataclasses import dataclass, field
 from pathlib import Path
-from typing import Callable
 
 LOOPBACK_HOSTS = {"127.0.0.1", "localhost", "::1"}
 
